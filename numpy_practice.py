@@ -1,3 +1,10 @@
+# Project: NumPy Comprehensive Practice
+# Author: Yasir (Python Developer)
+# Description: This file contains all foundational and advanced NumPy concepts for Data Science.
+
+# Section 1: Basic Array Operations and Statistics
+# Practice on mean, standard deviation, and array creation
+
 import numpy as np
 arr = np.arange(1,11)
 print(arr)
@@ -16,12 +23,18 @@ matrix = np.array([
 print(matrix.sum())
 print(matrix.shape)
 
+# Section 2: Matrix Reshaping and 2D Indexing
+# Changing data structure and accessing specific elements
+
 arr1 = np.arange(1,13)
 print(arr1)
 matrix_A = arr1.reshape(3,4)
 print(matrix_A)
 num = matrix_A[1,2] #7
 print(num)
+
+# Section 3: Random Data Generation and Logical Filtering
+# Extracting data based on specific conditions
 
 line_spacing =  np.linspace(0,1,4)
 print(line_spacing)
@@ -30,6 +43,9 @@ print(random_number)
 greater_then = random_number[random_number > 25]
 print(greater_then) 
 
+# Section 4: Axis-based Calculations
+# Performing Sum operations on Rows and Columns
+
 matrix = np.arange(1,10)
 matrix1 = matrix.reshape(3,3)
 print(matrix1)
@@ -37,6 +53,9 @@ column_sum = matrix1.sum(axis=0)
 print(column_sum)
 row_sum =  matrix1.sum(axis=1)
 print(row_sum)
+
+# Section 5: Matrix Slicing and Corner Extraction
+# Accessing sub-sections of a large matrix
 
 large_matrix = np.arange(1,17).reshape(4,4)
 print(large_matrix)
@@ -47,12 +66,18 @@ print(last_column)
 two_row = large_matrix[large_matrix % 2 == 0]
 print(two_row)
 
+# Section 6: Handling Missing Values (Data Cleaning)
+# Identifying and replacing NaN (Not a Number) values with mean
+
 data = ([10, 20, np.nan, 40]) 
 print(np.isnan(data))
 data1 =  np.nanmean(data)
 print(data1)
 data2 = np.where(np.isnan(data),data1,data)
 print(data2)
+
+# Section 7: Array Manipulation (Stacking and Splitting)
+# Combining and dividing matrices vertically and horizontally
 
 a = np.array([1, 2, 3]) 
 b = np.array([4, 5, 6])
@@ -107,16 +132,16 @@ print(f"Odd number : {odd_number}")
 matrix3 = np.random.randint(1,50,9)
 matrix4 = matrix3.reshape(3,3)
 print(matrix4)
-
 print(f"maximum : {matrix4.max()}")
+
+# Section 8: Real-world Logic Scenarios
+# Salary hike calculations and temperature monitoring logic
 
 tempreture = np.array([32, 35, 40, 28, 30, 42, 38])
 print(f"Tempreture : {tempreture}")
 tempreture_mean =  tempreture.mean()
 print(f"mean : {tempreture_mean}")
-
 count =  tempreture[tempreture > 35]
-
 print(f"length : {len(count)}")
 
 
@@ -132,6 +157,9 @@ print(f"matrix4 : {matrix4}")
 total = matrix4.sum(axis=1)
 print(f"total : {total}")
 print(f"maximum : {total.argmax()}")
+
+# Section 9: Advanced Logic and Data Transformation
+# Using clip to limit values and np.where for binary classification
 
 array2 = np.array([10, 500, 30, -50, 80])
 print(f"array2 : {array2}")
